@@ -1,0 +1,51 @@
+{% extends 'rental/toast.html' %}
+{% load static %}
+
+{% block title %}Sign Up{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'rental/signup.css' %}">
+
+<div class="signup-container">
+  <!-- Left: Sign Up Form -->
+  <div class="signup-form">
+    <div class="form-header">
+      <div class="selected-item">    <h2>SIGN UP</h2> </div>
+      <div class="route-item">   <h2><a href="{% url 'login' %}" class="login-link">LOGIN</a></h2></div>     
+    </div>
+
+    <form method="POST">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      {{ form.first_name.errors }}
+      <input type="text" name="first_name" placeholder="First Name" required>
+
+      {{ form.last_name.errors }}
+      <input type="text" name="last_name" placeholder="Last Name" required>
+
+      {{ form.email.errors }}
+      <input type="email" name="email" placeholder="Email" required>
+
+      {{ form.phone.errors }}
+      <input type="text" name="phone" placeholder="Phone Number" required>
+
+      {{ form.password1.errors }}
+      <input type="password" name="password1" placeholder="Password" required>
+
+      {{ form.password2.errors }}
+      <input type="password" name="password2" placeholder="Confirm Password" required>
+
+      <button type="submit" class="signup-btn">Sign Up</button>
+         <a href="{% url 'home' %}" class="back-home-btn">Back Home</a>
+    </form>
+  </div>
+
+  <!-- Right: Image Section -->
+  <div class="signup-image">
+    <img src="{% static 'rental/images/login-signupImage.jpg' %}" alt="Sign Up Image">
+    <div class="logo-section">
+<img src="{% static 'rental/images/logo_eqipHub.png' %}" alt="ToolRentalLogo" height="70">
+    </div>
+  </div>
+</div>
+{% endblock %}

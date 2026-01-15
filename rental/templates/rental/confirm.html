@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Confirm Booking</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'rental/confirm.css' %}">
+</head>
+<body>
+  <div class="confirm-container">
+    <div class="tick-circle">
+      <img src="{% static 'rental/images/confirm.jpg' %}" alt="Confirmed">
+    </div>
+    <h2>Booking Confirmed!</h2>
+    <p class="product-name">Product: <strong>{{ product.name }}</strong></p>
+    <p class="date-range">Dates: {{ start_date }} to {{ end_date }}</p>
+
+    <a href="{% url 'home' %}"  class="home-btn">Back to Home</a>
+  </div>
+</body>
+</html>

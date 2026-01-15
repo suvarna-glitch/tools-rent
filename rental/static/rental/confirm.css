@@ -1,0 +1,69 @@
+/* Full Page */
+body {
+  margin: 0;
+  height: 100vh;
+  background-color: #263b4e;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #ffffff;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Center Box */
+.confirm-container {
+  text-align: center;
+  background-color: rgba(255, 255, 255, 0.05);
+  padding: 40px 60px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  max-width: 400px;
+}
+
+/* Tick Circle */
+.tick-circle {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 20px auto;
+}
+
+.tick-circle img {
+ width: 90px;
+    height: 90px;
+    border-radius: 50%;
+}
+
+/* Headings and Text */
+h2 {
+  font-size: 26px;
+  margin-bottom: 15px;
+  color: #fff;
+}
+
+.product-name,
+.date-range {
+  font-size: 16px;
+  margin: 5px 0;
+}
+
+/* Back Home Button */
+.home-btn {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 12px 25px;
+  background-color: #e98136;
+  color: #fff;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 15px;
+  transition: background-color 0.3s;
+}
+
+.home-btn:hover {
+  background-color: #ff7717;
+}

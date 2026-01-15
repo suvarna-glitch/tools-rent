@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Products</title>
+    {% load static %}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/material_blue.css">
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<link rel="stylesheet" href="{% static 'rental/header.css' %}">
+    <link rel="stylesheet" href="{% static 'rental/products.css' %}">
+    <link rel="stylesheet" href="{% static 'rental/banner.css' %}">
+
+
+
+</head>
+<body>
+{% include 'rental/header.html' %}
+{% include 'rental/banner.html' %}
+
+<div class="date-filter">
+  {% comment %} <label for="dateRange">Choose Dates:</label> {% endcomment %}
+  <input type="text" id="dateRange" placeholder="Select date range" readonly>
+</div>
+
+<div class="products-container">
+  {% for product in products %}
+    <div class="product-card">
+      {% if product.image %}
+        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+      {% else %}
+        <div class="no-image">No Image</div>
+      {% endif %}
+      <div class="product-info">
+        <span class="product-name">{{ product.name }}</span>
+        <span class="product-price">₹{{ product.price_per_day }}</span>
+      </div>
+
+      {% if product.available_stock > 0 %}
+        <button class="btn rent-btn"
+                data-id="{{ product.id }}"
+                data-name="{{ product.name }}"
+                data-price="{{ product.price_per_day }}"
+                data-image="{{ product.image.url }}"
+                data-desc="{{ product.description }}">
+          Rent Now
+        </button>
+      {% else %}
+        <button class="btn sold-btn" disabled>Sold Out</button>
+      {% endif %}
+    </div>
+  {% empty %}
+    <p class="no-products">No products available.</p>
+  {% endfor %}
+</div>
+<!-- Booking Modal -->
+<div id="booking-modal" class="modal">
+  <div class="modal-content">
+    <span id="close-modal" class="close">&times;</span>
+    <img id="modal-image" src="" alt="">
+    <h3 id="modal-name"></h3>
+    <p id="modal-desc"></p>
+    <p><strong>Price per day:</strong> ₹<span id="modal-price"></span></p>
+    <p><strong>Total price:</strong> ₹<span id="modal-total"></span></p>
+    <a id="confirm-booking" href="#" class="btn confirm-btn">Confirm Booking</a>
+  </div>
+</div>
+
+<script src="{% static 'rental/products.js' %}"></script>
+
+
+{% include 'rental/footer.html' %}
+
+
+</body>
+</html>

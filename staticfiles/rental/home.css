@@ -1,0 +1,91 @@
+/* General styles */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f7f7f7;
+  color: #333;
+}
+
+/* Header */
+header {
+  background-color: #1a1a1a;
+  color: white;
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.header-buttons {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.btn {
+  background-color: #2575fc;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+
+.btn:hover {
+  background-color: #155bcc;
+}
+
+/* Welcome text */
+.welcome {
+  margin-right: 10px;
+  font-weight: 600;
+}
+
+/* Main grid section */
+.main-grid {
+  display: grid;
+  grid-template-columns: 3fr 9fr;
+  gap: 20px;
+  padding: 40px;
+}
+
+.left {
+  background-color: #cce5ff; /* light blue */
+  padding: 30px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.right {
+  background-color: #d4edda; /* light green */
+  padding: 30px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+/* Below section */
+.below-section {
+  background-color: #fff3cd; /* light yellow */
+  padding: 40px;
+  margin: 20px 40px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+/* Footer */
+footer {
+  background-color: black;
+  color: white;
+  text-align: center;
+  padding: 20px 0;
+  font-size: 14px;
+  margin-top: 40px;
+}
+
+

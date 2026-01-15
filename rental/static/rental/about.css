@@ -1,0 +1,111 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: #263b4eb8;
+  color: #fff;
+}
+
+.about-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+
+.about-container {
+  max-width: 1000px;
+  text-align: center;
+}
+
+.about-container h1 {
+  font-size: 40px;
+  margin-bottom: 15px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.about-container h1 span {
+  color: #e98136;
+}
+
+.intro {
+  font-size: 18px;
+  color: #d8e6ef;
+  margin-bottom: 50px;
+  line-height: 1.6;
+}
+
+.about-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+}
+
+.about-card {
+  background: #2f4a63;
+  border-radius: 12px;
+  padding: 25px;
+  width: 300px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  text-align: left;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.about-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+}
+
+.about-card h2 {
+  color: #e98136;
+  font-size: 22px;
+  margin-bottom: 15px;
+}
+
+.about-card p, .about-card ul {
+  color: #dbe8f0;
+  line-height: 1.6;
+  font-size: 16px;
+}
+
+.about-card ul {
+  list-style: none;
+  padding: 0;
+}
+.about-card li {
+  margin-bottom: 8px;
+}
+
+.about-card a{
+      all: unset;
+    background-color: #386590;
+    padding: 4px 13px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.about-card a:hover{
+    background-color: #5a7c9c;
+     transition: background 0.3s ease, transform 0.2s;
+}
+
+.about-footer {
+  margin-top: 50px;
+}
+
+.home-btn {
+  all: unset;
+  display: inline-block;
+  text-decoration: none;
+  color: #e98136;
+  padding: 10px 25px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 20px;
+  transition: background 0.3s ease, transform 0.2s;
+}
+.home-btn:hover {
+   color: #ff7919;
+}

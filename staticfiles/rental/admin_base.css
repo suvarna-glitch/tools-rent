@@ -1,0 +1,62 @@
+/* General layout */
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    height: 100%;
+}
+
+.admin-container {
+    display: flex;
+    height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 220px;
+    background-color: #2c3e50;
+    color: #ecf0f1;
+    padding-top: 20px;
+    flex-shrink: 0;
+}
+
+.sidebar ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.sidebar ul li {
+    margin: 10px 0;
+}
+
+.sidebar ul li a {
+    color: #ecf0f1;
+    text-decoration: none;
+    padding: 10px 20px;
+    display: block;
+    border-left: 4px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.sidebar ul li a:hover {
+    background-color: #34495e;
+    border-left: 4px solid #1abc9c;
+}
+
+/* Active link highlighting */
+.sidebar ul li a.active {
+    background-color: #34495e;
+    border-left: 4px solid #1abc9c;
+}
+
+/* Main content */
+.admin-content {
+    flex-grow: 1;
+    padding: 30px;
+    background-color: #ecf0f1;
+}
+
+.admin-content h2 {
+    margin-top: 0;
+    color: #2c3e50;
+}

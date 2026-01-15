@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Featured Products</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'rental/carousel.css' %}">
+  <script>
+    // Auto-fill today's and tomorrow's date
+    document.addEventListener("DOMContentLoaded", () => {
+      const today = new Date();
+      const tomorrow = new Date(today);
+      tomorrow.setDate(today.getDate() + 1);
+      const format = (d) => d.toISOString().split("T")[0];
+      document.getElementById("start_date").value = format(today);
+      document.getElementById("end_date").value = format(tomorrow);
+    });
+  </script>
+</head>
+
+<body>
+  <section class="carousel-section">
+    <h2 class="carousel-title">Featured Tools</h2>
+
+    <!-- Hidden date inputs -->
+    <input type="hidden" id="start_date" name="start_date">
+    <input type="hidden" id="end_date" name="end_date">
+
+    <!-- Carousel Container -->
+    <div class="carousel-container">
+      <div class="carousel-track" id="carousel-track">
+        {% for product in products %}
+        <div class="carousel-card">
+          {% if product.image %}
+          <img src="{{ product.image.url }}" alt="{{ product.name }}">
+          {% else %}
+          <div class="no-image">No Image</div>
+          {% endif %}
+          <p class="carousel-name">{{ product.name }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="carousel-footer">
+      <a href="/products" class="view-all-btn">View All Products</a>
+    </div>
+  </section>
+
+  <script>
+    // 🌀 Auto-scroll setup
+    const track = document.getElementById('carousel-track');
+    let isDown = false;
+    let startX, scrollLeft;
+    let autoScroll;
+
+    // Drag to scroll
+    track.addEventListener('mousedown', e => {
+      isDown = true;
+      startX = e.pageX - track.offsetLeft;
+      scrollLeft = track.scrollLeft;
+      clearInterval(autoScroll); // stop auto scroll while dragging
+    });
+
+    track.addEventListener('mouseleave', () => {
+      isDown = false;
+      autoScrollStart();
+    });
+
+    track.addEventListener('mouseup', () => {
+      isDown = false;
+      autoScrollStart();
+    });
+
+    track.addEventListener('mousemove', e => {
+      if (!isDown) return;
+      e.preventDefault();
+      const x = e.pageX - track.offsetLeft;
+      const walk = (x - startX) * 2;
+      track.scrollLeft = scrollLeft - walk;
+    });
+
+    // 🕐 Auto scroll function
+    function autoScrollStart() {
+      clearInterval(autoScroll);
+      autoScroll = setInterval(() => {
+        track.scrollLeft += 1;
+        if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 1) {
+          track.scrollLeft = 0; // loop back to start
+        }
+      }, 15); // speed
+    }
+
+    document.addEventListener('DOMContentLoaded', autoScrollStart);
+  </script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Tool Rental{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'rental/toast.css' %}">
+</head>
+<body>
+    <!-- Toast messages -->
+    {% if messages %}
+    <div id="toast-container">
+        {% for message in messages %}
+            <div class="toast {{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Page content -->
+    {% block content %}{% endblock %}
+
+    <!-- Toast fade-out script -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const toasts = document.querySelectorAll('.toast');
+        toasts.forEach(toast => {
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(-20px)';
+                setTimeout(() => toast.remove(), 500);
+            }, 2000); // 2 seconds
+        });
+    });
+    </script>
+</body>
+</html>

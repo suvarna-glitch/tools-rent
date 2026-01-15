@@ -1,0 +1,88 @@
+/* Section Reset */
+section {
+  padding: 0 100px; /* As requested */
+  margin: 0;
+}
+
+/* Banner Section */
+.banner-section {
+  position: relative;
+  width: 100%;
+  
+}
+
+/* Background image */
+.bgbanner {
+  width: 100%;
+  height: auto; /* maintains aspect ratio */
+  display: block;
+  object-fit: cover; /* ensures image covers area */
+}
+
+/* Text overlay */
+.txt-section {
+  position: absolute;
+  bottom: 135px;
+  left: 30px;
+  color: white;
+  background: rgba(0, 0, 0, 0.4); /* optional semi-transparent background for readability */
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 24px;
+}
+
+/* Banner button */
+.banner-btn {
+  background-color: #e98136;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  /* border-radius: 6px; */
+  cursor: pointer;
+  font-weight: 600;
+  margin-top: 10px;
+  transition: background 0.3s;
+  font-size: 16px;
+}
+
+.banner-btn:hover {
+  background-color: white;
+  color: #e98136;
+}
+
+
+.mini-cards-section {
+ position: absolute;
+  bottom: -70px;
+  width: 100%;
+}
+
+.mini-cards-section .mini-cards-div{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 45px;
+}
+
+.mini-cards-section .mini-cards-div .mini-card{
+  background-color: #263b4ede;
+  width: 260px;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  flex-direction: column;
+}
+
+.mini-cards-section .mini-cards-div .mini-card .card-img{
+height: 140px;
+    width: 130px;
+}
+
+.mini-cards-section .mini-cards-div .mini-card p{
+  font-weight: 700;
+  color: #ffffff;
+}

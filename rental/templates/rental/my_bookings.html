@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Bookings | EquipHub</title>
+  <link rel="stylesheet" href="{% static 'rental/my_bookings.css' %}">
+  <link rel="stylesheet" href="{% static 'rental/header.css' %}">
+
+</head>
+<body>
+  {% include 'rental/header.html' %}
+
+  <section class="bookings-section">
+    <div class="container">
+      <h1>MY BOOKINGS</h1>
+
+      {% if bookings %}
+      <table class="bookings-table">
+        <thead>
+          <tr>
+            <th>Tool</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            {% comment %} <th>Quantity</th> {% endcomment %}
+            <th>Total Amount</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for b in bookings %}
+          <tr class="{% if b.status == 'Completed' %}completed{% else %}active{% endif %}">
+            <td>{{ b.product }}</td>
+            <td>{{ b.start_date }}</td>
+            <td>{{ b.end_date }}</td>
+            {% comment %} <td>{{ b.quantity }}</td> {% endcomment %}
+            <td>₹{{ b.total_amount }}</td>
+            <td>
+              <span class="status {{ b.status|lower }}">{{ b.status }}</span>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <p class="no-bookings">You haven't made any bookings yet.</p>
+      {% endif %}
+
+      <div class="footer-btn">
+              <a href="{% url 'products' %}" class="header_btn">Rent More Tools</a>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

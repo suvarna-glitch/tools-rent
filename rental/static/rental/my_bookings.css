@@ -1,0 +1,95 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #c7c7c7c9;
+  color: #fff;
+}
+
+.bookings-section {
+  display: flex;
+  justify-content: center;
+  padding: 50px 20px;
+}
+
+.container {
+  width: 90%;
+  max-width: 1000px;
+}
+
+h1 {
+  text-align: center;
+  font-size: 26px;
+    font-weight: 700;
+    color: #263b4e;
+  margin-bottom: 30px;
+}
+
+.bookings-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #2f4a63;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.bookings-table th, 
+.bookings-table td {
+  padding: 15px;
+  text-align: center;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.bookings-table th {
+  background-color: #bbc1c2;
+  color: #101921;
+  font-weight: 700;
+}
+
+.bookings-table tr:hover {
+  background-color: rgba(0, 188, 212, 0.15);
+}
+
+.status {
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.status.active {
+  all: unset;
+  color: #e98136;
+  font-weight: 700;
+}
+
+.status.completed {
+  all: unset;
+  color: #fff;
+  font-weight: 600;
+}
+
+.no-bookings {
+  text-align: center;
+  color: #cfd8dc;
+  margin-top: 40px;
+  font-size: 18px;
+}
+
+.footer-btn {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.btn-back {
+  background: #00bcd4;
+  color: #263b4e;
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+
+.btn-back:hover {
+  background: #01a2b7;
+}

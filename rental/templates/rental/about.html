@@ -1,0 +1,67 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>About Us | EquipHub</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'rental/about.css' %}">
+  <link rel="stylesheet" href="{% static 'rental/header.css' %}">
+
+</head>
+
+<body>
+{% include 'rental/header.html' %}
+
+  <section class="about-section">
+    <div class="about-container">
+      <h1>About <span>EquipHub</span></h1>
+      <p class="intro">
+        Welcome to <strong>EquipHub</strong> — your one-stop destination for renting high-quality tools and equipment at affordable prices. 
+        We simplify your projects by offering reliable, well-maintained gear that you can trust.
+      </p>
+
+      <div class="about-content">
+        <div class="about-card">
+          <h2>Our Mission</h2>
+          <p>
+            To empower professionals and individuals by making premium tools accessible and affordable.
+            Whether it’s construction, gardening, or DIY projects, we help you get the job done without the burden of ownership.
+          </p>
+        </div>
+
+        <div class="about-card">
+          <h2>Why Choose Us</h2>
+          <ul>
+            <li>✔ Quality-tested and well-maintained equipment</li>
+            <li>✔ Transparent pricing with no hidden costs</li>
+            <li>✔ 24×7 customer support</li>
+            <li>✔ Easy booking</li>
+          </ul>
+        </div>
+
+        <div class="about-card">
+          <h2>Our Vision</h2>
+          <p>
+            To build a sustainable rental ecosystem that promotes sharing, reduces waste, and supports local communities.  
+            We believe access is better than ownership — and that convenience should never compromise quality.
+          </p>
+        </div>
+        <div class="about-card">
+          <h2>Ready to Build ?</h2>
+          <p>
+           Find reliable, high-quality tools that make every project faster, easier, and more efficient — rent what you need and start building with confidence
+          </p>
+          <a href="/products" class="view-all-btn">View Our Products</a>
+        </div>
+      </div>
+
+      <div class="about-footer">
+        <a href="{% url 'home' %}" class="home-btn">← Back to Home</a>
+      </div>
+    </div>
+  </section>
+{% include 'rental/footer.html' %}
+
+</body>
+</html>

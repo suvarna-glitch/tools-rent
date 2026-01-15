@@ -1,0 +1,26 @@
+#toast-container {
+    position: fixed;
+    top: 60px;
+    right: 40px;
+    z-index: 9999;
+}
+
+.toast {
+    padding: 12px 20px;
+    border-radius: 6px;
+    margin-top: 10px;
+    color: #fff;
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+/* green success */
+.toast.success {
+    background-color: #28a745;
+}
+
+/* red error */
+.toast.error {
+    background-color: #dc3545;
+}

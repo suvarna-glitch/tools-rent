@@ -1,0 +1,43 @@
+{% extends 'rental/admin_base.html' %}
+{% load static %}
+
+{% block content %}
+{% include 'rental/toast.html' %}
+<link rel="stylesheet" href="{% static 'rental/addproduct.css' %}">
+
+<h2>Edit Product</h2>
+
+<form method="POST" enctype="multipart/form-data" class="product-form">
+    {% csrf_token %}
+    <div class="form-group">
+        <input type="text" name="name" value="{{ product.name }}" placeholder="Product Name" required>
+    </div>
+
+    <div class="form-group">
+        <textarea name="description" placeholder="Description" rows="3">{{ product.description }}</textarea>
+    </div>
+
+    <div class="form-group">
+        <input type="number" step="0.01" name="price_per_day" value="{{ product.price_per_day }}" placeholder="Price per Day (₹)" required>
+    </div>
+
+     <div class="form-group">
+        <input type="number" step="0.01" name="stock" value="{{ product.stock }}" placeholder="Availabe Stock" required>
+    </div>
+
+
+    <div class="form-group file-upload">
+        <label for="image" class="file-label">Change Product Image</label>
+        <input type="file" name="image" id="image" accept="image/*">
+        {% if product.image %}
+            <p class="preview-text">Current Image:</p>
+            <img src="{{ product.image.url }}" alt="{{ product.name }}" width="100">
+        {% endif %}
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn save-btn">Update</button>
+        <a href="{% url 'admin-products-list' %}" class="btn cancel-btn">Cancel</a>
+    </div>
+</form>
+{% endblock %}

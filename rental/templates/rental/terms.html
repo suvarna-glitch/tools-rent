@@ -1,0 +1,68 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Terms & Conditions | EquipHub</title>
+  <link rel="stylesheet" href="{% static 'rental/terms.css' %}">  
+  <link rel="stylesheet" href="{% static 'rental/header.css' %}">
+
+
+</head>
+
+<body>
+  {% include 'rental/header.html' %}
+  <div class="terms-container">
+    <h1>Terms & Conditions</h1>
+    <p>Last updated: October 2025</p>
+
+    <section>
+      <h2>1. Introduction</h2>
+      <p>
+        Welcome to EquipHub. By accessing or renting tools from our website, you agree to comply with and be bound by the following terms and conditions.
+      </p>
+    </section>
+
+    <section>
+      <h2>2. Rental Policy</h2>
+      <p>
+        All equipment must be returned in the same condition as rented. Late returns may incur additional charges. Users are responsible for any damage or loss during the rental period.
+      </p>
+    </section>
+
+    <section>
+      <h2>3. Payments</h2>
+      <p>
+        Payments must be made in full before the rental period begins. Refunds are not available once the tools are dispatched unless there is a verified issue from our end.
+      </p>
+    </section>
+
+    <section>
+      <h2>4. Liability</h2>
+      <p>
+        EquipHub is not liable for any injuries, accidents, or damages arising from misuse of rented equipment. Users must ensure proper handling and safety practices.
+      </p>
+    </section>
+
+    <section>
+      <h2>5. Privacy Policy</h2>
+      <p>
+        We value your privacy and ensure your personal information is securely stored and never shared with third parties without your consent.
+      </p>
+    </section>
+
+    <section>
+      <h2>6. Amendments</h2>
+      <p>
+        EquipHub reserves the right to update these terms at any time. Continued use of our services after such changes implies acceptance of the updated terms.
+      </p>
+    </section>
+
+    <div class="back-btn-container">
+      <a href="{% url 'home' %}"  class="back-btn">Back to Home</a>
+    </div>
+  </div>
+{% include 'rental/footer.html' %}
+
+</body>
+</html>

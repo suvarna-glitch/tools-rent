@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Panel</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'rental/admin_base.css' %}">
+    <link rel="stylesheet" href="{% static 'rental/header.css' %}">
+</head>
+<body>
+    {% include 'rental/header.html' %}
+
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <ul>
+                <li>
+                    <a href="{% url 'admin-users-list' %}" 
+                       class="{% if request.path == '/dashboard/users-list/' %}active{% endif %}">
+                       Users
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'admin-products-list' %}" 
+                       class="{% if request.path == '/dashboard/products-list/' %}active{% endif %}">
+                       Products
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'admin-rent-history' %}" 
+                       class="{% if request.path == '/dashboard/rent-history/' %}active{% endif %}">
+                       Rent History
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <!-- Main content -->
+        <div class="admin-content">
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+    {% include 'rental/footer.html' %}
+</body>
+</html>

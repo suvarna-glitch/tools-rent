@@ -1,0 +1,57 @@
+{% load static %}
+<header>
+  <div class="logo">
+    <a href="{% url 'home' %}">
+      <img src="{% static 'rental/images/logo_eqipHub.png' %}" alt="ToolRentalLogo" height="70">
+    </a>
+  </div>
+
+  <div class="header-buttons">
+    <a href="{% url 'home' %}" class="header_btn">Home</a>
+    <a href="{% url 'about' %}" class="header_btn">About Us</a>
+
+    {% if user.is_authenticated %}
+      <a href="{% url 'products' %}" class="header_btn">View Products</a>
+
+      <!-- Welcome with profile icon -->
+      <div class="welcome-dropdown">
+        <span class="welcome">
+          Welcome, {{ user.first_name }} {{ user.last_name }} <span class="profile-icon">
+            <img src="{% static 'rental/images/user_logo.png' %}" alt="ToolRentalLogo" height="20">
+            <img class="down-arrow" src="{% static 'rental/images/arrow_down.png' %}" alt="ToolRentalLogo" height="20">
+          </span>
+         
+          
+        </span>
+        <div class="dropdown-content">
+          <a href="{% url 'logout' %}">Logout</a>
+          <a href="{% url 'my-bookings' %}">My Bookings</a>
+        </div>
+      </div>
+    {% else %}
+      <a href="{% url 'login' %}" class="header_btn">Login</a>
+    {% endif %}
+
+    {% if user.is_superuser %}
+      <a href="{% url 'admin-users-list' %}" class="header_btn">Admin Page</a>
+    {% endif %}
+  </div>
+</header>
+
+<script>
+  // Toggle the dropdown
+  document.addEventListener('DOMContentLoaded', () => {
+    const profileIcon = document.querySelector('.profile-icon');
+    const dropdown = document.querySelector('.dropdown-content');
+
+    profileIcon.addEventListener('click', (e) => {
+      e.stopPropagation(); // Prevent the window click handler
+      dropdown.classList.toggle('show');
+    });
+
+    // Close dropdown if clicked outside
+    window.addEventListener('click', () => {
+      dropdown.classList.remove('show');
+    });
+  });
+</script>

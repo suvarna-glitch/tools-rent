@@ -1,0 +1,134 @@
+/* Header */
+header {
+  background-color: #263b4e;
+  color: white;
+  padding: 15px 100px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.header-buttons {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.header_btn {
+  color: white;
+  padding: 8px 16px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+
+.header_btn:hover {
+  color: #e98136;
+}
+
+.welcome{
+  display: flex;
+  align-items: center;
+}
+
+/* Welcome + Profile dropdown */
+.welcome-dropdown {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.profile-icon {
+  margin-top: 5px;
+  margin-left: 5px;
+  font-size: 22px;
+}
+.profile-icon .down-arrow{
+  margin-right: 5px;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 35px;
+  right: 0;
+  background-color: #0a1724;
+  min-width: 130px;
+  border-radius: 12px;
+  box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+  z-index: 1000;
+   font-weight: 600;
+   padding: 10px;
+}
+
+.dropdown-content a {
+  color: white;
+  padding: 4px 12px;
+  text-decoration: none;
+  display: block;
+   font-weight: 600;
+}
+
+.dropdown-content a:hover {
+    border-radius: 12px;
+    color: #e98136;
+  background-color: #1f2d3b;
+   font-weight: 600;
+}
+
+.dropdown-content.show {
+  display: block;
+}
+
+.site-footer {
+  background-color: #263b4e;
+  color: #ffffff;
+  padding: 40px 60px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  padding-bottom: 20px;
+  margin-bottom: 10px;
+}
+
+.footer-left h3 {
+  font-size: 1.6rem;
+  margin-bottom: 10px;
+  color: #ffffff;
+}
+
+.footer-left p {
+  color: #d0d8e2;
+  max-width: 300px;
+  line-height: 1.5;
+}
+
+.footer-right a {
+  display: block;
+  color: #d0d8e2;
+  text-decoration: none;
+  margin-bottom: 10px;
+  transition: color 0.3s ease;
+}
+
+.footer-right a:hover {
+  color: #4db8ff;
+}
+
+.footer-bottom {
+  text-align: center;
+  font-size: 0.9rem;
+  color: #b0c4d4;
+}
+

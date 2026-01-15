@@ -1,0 +1,129 @@
+/* Container: Split Layout */
+.signup-container {
+  display: flex;
+  padding: 50px 255px;
+  background-color: #f7f7f7;
+}
+
+/* Left: Form Section */
+.signup-form {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px;
+  background-color: #fff;
+  box-shadow: 0 0 20px rgba(0,0,0,0.05);
+}
+
+.form-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.form-header h2 {
+     font: message-box;
+    font-size: 20px;
+    font-weight: 600;
+  margin: 0;
+  color: #ffff;
+}
+.form-header div{
+  display: flex;
+    align-items: center;
+    width: 50%;
+    justify-content: center;
+    padding: 20px 0px;
+}
+
+.form-header .selected-item{
+  background-color: #263b4e;
+}
+.form-header .route-item{
+  background-color: #263b4e87;
+}
+.login-link {
+  all: unset;
+}
+
+.login-link:hover {
+  text-decoration: underline;
+}
+
+.signup-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.signup-form input {
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.signup-form input:focus {
+  border-color: #007bff;
+}
+
+.signup-btn {
+  padding: 12px;
+  background-color: #e98136;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background-color 0.3s;
+}
+
+.back-home-btn{
+  all: unset;
+  color: #e98136;
+  font: message-box;
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  justify-content: end;
+}
+
+.signup-btn:hover {
+  background-color: #ff7717;
+}
+
+/* Right: Image Section */
+.signup-image {
+  flex: 1;
+  background-color: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+   position: relative;
+}
+
+.signup-image img {
+  width: 100%;
+  object-fit: cover;
+}
+
+.signup-image .logo-section{
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .signup-container {
+    flex-direction: column;
+  }
+  .signup-image {
+    height: 300px;
+  }
+}
